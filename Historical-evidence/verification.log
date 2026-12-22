@@ -1,0 +1,10 @@
+Warnings paper M9SurfaceCycles 4
+Axiom reports 159 {'paper': 159}
+Distinct declarations across active reports 159
+Warnings by source group {'paper': 4}
+Allowed axioms only ['Classical.choice', 'Quot.sound', 'propext']
+Verified against both audit originals: 14 + 56 theorems, 159 certificate reports
+Four Section 9 test modules and 16 additional outputs match
+Kernel replay: 95 modules, 2263 entries, 10 unsafe or partial
+Statement and proof term comparisons: 86
+External library replay 1 : 4 modules passed

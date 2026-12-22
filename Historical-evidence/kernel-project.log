@@ -1,0 +1,97 @@
+Excluded and absent from kernel environment: Trichotomy.avoidanceBound._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.powerProduct._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.Grammar.readMemo._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.Grammar.stageData._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.short._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.wordTable._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.controlDepth._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.tryFirst._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.Reads._unsafe_rec
+Excluded and absent from kernel environment: Trichotomy.Algorithm.distinctWords._unsafe_rec
+Checked Trichotomy.subgroup_trichotomy
+Checked Trichotomy.characterizations_of_virtual_freeness
+Checked Trichotomy.finite_tuple_criterion
+Checked Trichotomy.finite_set_criterion
+Checked Trichotomy.torsionFree_free_or_Z2
+Checked Trichotomy.torsionFree_wordHyperbolic_subgroup_isFreeGroup
+Checked Trichotomy.orientable_closed_surface_not_embedsIn_V
+Checked Trichotomy.nonorientable_closed_surface_not_embedsIn_V
+Checked Trichotomy.finite_geometric_obstructions
+Checked Trichotomy.prime_derived_trap
+Checked Trichotomy.Algorithm.grammar_for_germs
+Checked Trichotomy.Algorithm.reduced_germ_test
+Checked Trichotomy.Algorithm.arbitrary_grammar_saturation
+Checked Trichotomy.Algorithm.solve_correct
+Checked Trichotomy.Algorithm.virtuallyFree_correct
+Checked Trichotomy.Algorithm.wordHyperbolic_correct
+Checked TrichotomyAudit.attach_spec
+Checked TrichotomyAudit.exactV
+Checked TrichotomyAudit.composition
+Checked TrichotomyAudit.fgExact
+Checked TrichotomyAudit.shiftLaw
+Checked TrichotomyAudit.primeLamp
+Checked TrichotomyAudit.actualSubgroup
+Checked TrichotomyAudit.vfExact
+Checked TrichotomyAudit.ordinaryTrichotomy
+Checked TrichotomyAudit.continuousTable
+Checked TrichotomyAudit.outsideT
+Checked TrichotomyAudit.rawTrichotomy
+Checked TrichotomyAudit.actionExact
+Checked TrichotomyAudit.noExtraRestriction
+Checked OtherAudit.actualSubgroup
+Checked OtherAudit.vfExact
+Checked OtherAudit.metric
+Checked OtherAudit.thinExact
+Checked OtherAudit.plane
+Checked OtherAudit.lamps
+Checked OtherAudit.torsion
+Checked OtherAudit.abelian
+Checked OtherAudit.localExact
+Checked OtherAudit.small
+Checked OtherAudit.six
+Checked OtherAudit.tuple
+Checked OtherAudit.tf
+Checked OtherAudit.dichotomy
+Checked OtherAudit.tfThin
+Checked OtherAudit.orientIso
+Checked OtherAudit.crosscapIso
+Checked OtherAudit.orientNoInjection
+Checked OtherAudit.crosscapNoInjection
+Checked OtherAudit.allInputs
+Checked OtherAudit.leaves
+Checked OtherAudit.tableEntry
+Checked OtherAudit.rawValid
+Checked OtherAudit.singleMeaning
+Checked OtherAudit.rawDecides
+Checked OtherAudit.periodicWitness
+Checked OtherAudit.readExact
+Checked OtherAudit.germLanguage
+Checked OtherAudit.fibres
+Checked OtherAudit.lengthSign
+Checked OtherAudit.obstruction
+Checked OtherAudit.searches
+Checked OtherAudit.decision
+Checked OtherAudit.output
+Checked OtherAudit.decisionCoversAll
+Checked OtherAudit.anyGenerators
+Checked OtherAudit.contraction
+Checked OtherAudit.endpointMeaning
+Checked OtherAudit.persistence
+Checked OtherAudit.productOrder
+Checked OtherAudit.ambientCriterion
+Checked OtherAudit.plusIso
+Checked OtherAudit.plusNoInjection
+Checked OtherAudit.identityRepresentative
+Checked OtherAudit.algorithmInvariant
+Checked OtherAudit.fullReindex
+Checked OtherAudit.entriesProper
+Checked OtherAudit.standardReduced
+Checked OtherAudit.distance
+Checked OtherAudit.allEndpoints
+Checked OtherAudit.periodicCode
+Checked OtherAudit.pointwiseTest
+Checked OtherAudit.stabilizerTrap
+Checked OtherAudit.allDeepTraps
+Checked OtherAudit.closedSupportWreath
+Checked OtherAudit.grammarExact
+95 modules, 2263 entries, 10 unsafe or partial

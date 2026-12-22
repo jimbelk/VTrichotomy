@@ -1,0 +1,16 @@
+name = "Trichotomy"
+version = "0.1.0"
+defaultTargets = ["Certificate"]
+
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "4573418837ba257bb7b870b5536c64527b803642"
+
+[[lean_lib]]
+name = "Certificate"
+roots = ["AlgebraicObstructions", "BoundedSeparation", "CaretBounds", "CommutingReturns", "ConnectedCuts", "CoverCounting", "DeletionMinimality", "DeletionObstruction", "DisjointEndpointCover", "DynamicalTrichotomy", "EndpointBasins", "EndpointCounting", "EndpointKernels", "EndpointProduct", "EndpointSeparation", "EndpointTransitions", "FReal.Shared.ConnectedCuts", "FReal.Shared.FiniteGraphOfGroups", "FReal.Shared.NestedEndCuts", "FReal.Shared.ProperTreeAction", "FReal.Shared.QuasiTree", "FReal.Shared.RegularTreeMap", "FReal.Shared.SphereBottleneck", "FReal.Shared.StructureTreeFibres", "FReal.Shared.TightCuts", "FReal.Shared.WeightedCentroid", "FiniteDisplacement", "FiniteGraphOfGroups", "FiniteIndexAlgebra", "FiniteTuple", "GlobalNeutral", "KernelPersistence", "LamplighterAlgebra", "LiftedTree", "M10Basis", "M10CFG", "M10Clopen", "M10Cosets", "M10Decision", "M10Determinant", "M10Fibres", "M10Final", "M10Grammar", "M10LoopCorrect", "M10LoopRules", "M10Negative", "M10Normal", "M10Normalize", "M10Obstructions", "M10Periodic", "M10Positive", "M10Ray", "M10RayEquality", "M10Reduced", "M10Saturation", "M10Tables", "M9Algebra", "M9ClosedSurfaces", "M9Corollaries", "M9CorollariesCore", "M9CycleArithmetic", "M9FiniteTorsion", "M9FreeAction", "M9Hyperbolic", "M9MetricToGraph", "M9RACGColorKernel", "M9SurfaceCycles", "M9SurfaceTorsion", "M9VirtuallyFreeGeometry", "M9VirtuallyFreeHyperbolic", "MinimalActions", "NeutralFreeProducts", "NeutralHeight", "NeutralRestriction", "OrbitHeights", "OtherResultsDefinitions", "PrefixDynamics", "PrefixHeight", "PureDynamics", "PureLimits", "PureUniform", "QuantitativeDisplacement", "QuasiTreeConverse", "RegularTreeMap", "SignedTuples", "SphereBottleneck", "TightCuts", "Trapping", "TrichotomyCertificate", "TrichotomyDefinitions", "TupleDynamics", "TupleEndpointReduction", "VirtuallyFreeBridge", "WanderingSupport", "WeightedCentroid"]
+
+[[lean_lib]]
+name = "Verification"
+roots = ["AuditCertificate", "AuditStress", "M10Examples", "M10NegativeRun", "M10Run", "M10Smoke"]

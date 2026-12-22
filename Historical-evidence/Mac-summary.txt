@@ -1,0 +1,7 @@
+Axiom reports 2271 {'paper': 1482, 'try': 2, 'shared': 485, 'probes': 1, 'old': 44, 'baseline0': 257}
+Allowed axioms only ['Classical.choice', 'Quot.sound', 'propext']
+Kernel replay: 95 modules, 2263 entries, 10 unsafe or partial
+Statement and proof term comparisons: 86
+External library replay 1 : 4 modules passed
+External library replay 2 : 7 modules passed
+All requested certificate checks passed.

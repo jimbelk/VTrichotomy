@@ -1,0 +1,223 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import TauCeti.AlgebraicTopology.SimplicialComplex.OrderComplex
+
+import Mathlib.Order.Interval.Finset.Nat
+
+/-!
+# Barycentric subdivision of abstract simplicial complexes
+
+The vertices of the first barycentric subdivision of a simplicial complex `K` are its faces, which
+are always nonempty: `PreAbstractSimplicialComplex` requires its face collection to be a lower set
+relative to `Finset.Nonempty`, so the empty face never occurs. A collection of these new vertices
+spans a face exactly when the corresponding faces of `K` form a chain under inclusion.
+Equivalently, the barycentric subdivision is the order complex of the face poset.
+
+The construction is made for `PreAbstractSimplicialComplex`, since links, deletions, and collapse
+subcomplexes need not contain every ambient singleton. Its result is an
+`AbstractSimplicialComplex`: every face of the original complex is genuinely a vertex of the
+subdivision. Simplicial maps act on face posets by taking vertexwise images, yielding the
+functorial map `barycentricSubdivisionMap`.
+
+The definition follows Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2,
+"Derived Subdivisions". The realizations of a complex and of its subdivision are identified in
+`Subdivision.Homeomorph`. The functoriality here is only at the level of abstract complexes: the
+canonical identification of a subdivision's realization with the original realization is not
+natural in arbitrary simplicial maps.
+
+## Main definitions
+
+* `TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision`: the order complex of the face
+  poset.
+* `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.faceOrderHom`: the monotone map on face
+  posets induced by a simplicial map.
+* `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap`: the induced
+  simplicial map between barycentric subdivisions.
+* `AbstractSimplicialComplex.subdivisionSubcomplex`: the barycentric subdivision of a
+  subcomplex `P` of `K`, as a subcomplex of the barycentric subdivision of `K`.
+
+## Main results
+
+* `TauCeti.PreAbstractSimplicialComplex.mem_barycentricSubdivision_iff`: the characteristic face
+  criterion.
+* `TauCeti.PreAbstractSimplicialComplex.pair_mem_barycentricSubdivision_iff`: two original faces
+  span an edge exactly when one contains the other.
+* `TauCeti.PreAbstractSimplicialComplex.card_le_of_mem_barycentricSubdivision`: subdivision does
+  not increase the number of vertices of a face.
+* `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap_id` and
+  `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.barycentricSubdivisionMap_comp`:
+  functoriality laws.
+-/
+
+public section
+
+open Finset Set
+
+namespace TauCeti
+
+namespace PreAbstractSimplicialComplex
+
+variable {α β γ : Type*}
+
+/-- The first **barycentric subdivision** of `K`: its vertices are the faces of `K`, and its faces
+are the nonempty finite chains of faces under inclusion. -/
+@[expose] noncomputable def barycentricSubdivision (K : PreAbstractSimplicialComplex α) :
+    AbstractSimplicialComplex (SetLike.Face K) :=
+  AbstractSimplicialComplex.orderComplex (SetLike.Face K)
+
+/-- Barycentric subdivision is the order complex of the face poset. -/
+theorem barycentricSubdivision_eq_orderComplex (K : PreAbstractSimplicialComplex α) :
+    barycentricSubdivision K =
+      AbstractSimplicialComplex.orderComplex (SetLike.Face K) :=
+  rfl
+
+variable {K : PreAbstractSimplicialComplex α}
+
+/-- A collection of faces of `K` is a face of its barycentric subdivision exactly when it is
+nonempty and totally ordered by inclusion. -/
+@[simp]
+theorem mem_barycentricSubdivision_iff {τ : Finset (SetLike.Face K)} :
+    τ ∈ barycentricSubdivision K ↔
+      τ.Nonempty ∧
+        IsChain (· ≤ ·) (↑τ : Set (SetLike.Face K)) := by
+  rw [barycentricSubdivision_eq_orderComplex,
+    AbstractSimplicialComplex.mem_orderComplex_iff]
+
+/-- A collection is a face of the barycentric subdivision exactly when it is nonempty and every
+two original faces in the collection are nested. -/
+theorem mem_barycentricSubdivision_iff' {ρ : Finset (SetLike.Face K)} :
+    ρ ∈ barycentricSubdivision K ↔
+      ρ.Nonempty ∧ ∀ σ ∈ ρ, ∀ τ ∈ ρ,
+        (σ : Finset α) ⊆ τ ∨ (τ : Finset α) ⊆ σ := by
+  rw [barycentricSubdivision_eq_orderComplex,
+    AbstractSimplicialComplex.mem_orderComplex_iff']
+  simp only [SetLike.face_le_iff]
+
+/-- Two faces of `K` span an edge in its barycentric subdivision exactly when one is contained in
+the other.
+
+This is not a `simp` lemma: `mem_barycentricSubdivision_iff` already rewrites the left-hand
+side. -/
+theorem pair_mem_barycentricSubdivision_iff [DecidableEq α] (σ τ : SetLike.Face K) :
+    {σ, τ} ∈ barycentricSubdivision K ↔
+      (σ : Finset α) ⊆ τ ∨ (τ : Finset α) ⊆ σ := by
+  rw [barycentricSubdivision_eq_orderComplex,
+    AbstractSimplicialComplex.pair_mem_orderComplex_iff]
+  simp only [SetLike.face_le_iff]
+
+/-- Every two original faces occurring in one face of the barycentric subdivision are nested. -/
+theorem subset_or_subset_of_mem_barycentricSubdivision
+    {ρ : Finset (SetLike.Face K)}
+    (hρ : ρ ∈ barycentricSubdivision K)
+    {σ τ : SetLike.Face K}
+    (hσ : σ ∈ ρ) (hτ : τ ∈ ρ) :
+    (σ : Finset α) ⊆ τ ∨ (τ : Finset α) ⊆ σ := by
+  rw [barycentricSubdivision_eq_orderComplex] at hρ
+  simpa only [SetLike.face_le_iff] using
+    AbstractSimplicialComplex.le_or_le_of_mem_orderComplex hρ hσ hτ
+
+/-- Barycentric subdivision does not increase the number of vertices of a face: if every face
+of `K` has at most `D` vertices, so does every face of its barycentric subdivision. Distinct
+members of a chain of nonempty faces have distinct cardinalities between `1` and `D`. -/
+theorem card_le_of_mem_barycentricSubdivision {D : ℕ} (hD : ∀ σ ∈ K, σ.card ≤ D)
+    {ρ : Finset (SetLike.Face K)} (hρ : ρ ∈ barycentricSubdivision K) : ρ.card ≤ D := by
+  have hmaps : ∀ σ ∈ ρ, σ.1.card ∈ Finset.Icc 1 D := fun σ _ =>
+    Finset.mem_Icc.2 ⟨Finset.card_pos.2 (K.isRelLowerSet_faces.prop_of_mem σ.2), hD σ.1 σ.2⟩
+  have hinj : Set.InjOn (fun σ : SetLike.Face K => σ.1.card) ρ := by
+    intro σ hσ τ hτ hστ
+    apply Subtype.ext
+    rcases subset_or_subset_of_mem_barycentricSubdivision hρ hσ hτ with h | h
+    · exact Finset.eq_of_subset_of_card_le h hστ.ge
+    · exact (Finset.eq_of_subset_of_card_le h hστ.le).symm
+  simpa using Finset.card_le_card_of_injOn _ hmaps hinj
+
+namespace SimplicialMap
+
+variable {K : PreAbstractSimplicialComplex α} {L : PreAbstractSimplicialComplex β}
+  {M : PreAbstractSimplicialComplex γ}
+
+/-- A simplicial map induces a simplicial map between barycentric subdivisions by mapping every
+face-vertex to its vertexwise image. -/
+def barycentricSubdivisionMap [DecidableEq β]
+    (f : _root_.PreAbstractSimplicialComplex.SimplicialMap K L) :
+    _root_.PreAbstractSimplicialComplex.SimplicialMap
+      (barycentricSubdivision K).toPreAbstractSimplicialComplex
+      (barycentricSubdivision L).toPreAbstractSimplicialComplex :=
+  AbstractSimplicialComplex.orderComplexMap (faceOrderHom f)
+
+/-- The subdivision map is the order-complex map induced by the map on face posets. -/
+theorem barycentricSubdivisionMap_eq_orderComplexMap [DecidableEq β]
+    (f : _root_.PreAbstractSimplicialComplex.SimplicialMap K L) :
+    barycentricSubdivisionMap f = AbstractSimplicialComplex.orderComplexMap (faceOrderHom f) :=
+  (rfl)
+
+theorem coe_barycentricSubdivisionMap [DecidableEq β]
+    (f : _root_.PreAbstractSimplicialComplex.SimplicialMap K L) :
+    ⇑(barycentricSubdivisionMap f) = faceOrderHom f := by
+  rw [barycentricSubdivisionMap_eq_orderComplexMap]
+  exact AbstractSimplicialComplex.coe_orderComplexMap (faceOrderHom f)
+
+@[simp]
+theorem coe_barycentricSubdivisionMap_apply [DecidableEq β]
+    (f : _root_.PreAbstractSimplicialComplex.SimplicialMap K L)
+    (σ : SetLike.Face K) :
+    (barycentricSubdivisionMap f σ : Finset β) = σ.1.image f := by
+  rw [← coe_faceOrderHom_apply, ← coe_barycentricSubdivisionMap]
+
+/-- Barycentric subdivision sends the identity simplicial map to the identity simplicial map. -/
+@[simp]
+theorem barycentricSubdivisionMap_id [DecidableEq α] :
+    barycentricSubdivisionMap (_root_.PreAbstractSimplicialComplex.SimplicialMap.id K) =
+      _root_.PreAbstractSimplicialComplex.SimplicialMap.id
+        (barycentricSubdivision K).toPreAbstractSimplicialComplex := by
+  rw [barycentricSubdivisionMap_eq_orderComplexMap, faceOrderHom_id,
+    AbstractSimplicialComplex.orderComplexMap_id]
+  rfl
+
+/-- Barycentric subdivision sends a composite of simplicial maps to the composite of their
+induced maps. -/
+@[simp]
+theorem barycentricSubdivisionMap_comp [DecidableEq β] [DecidableEq γ]
+    (g : _root_.PreAbstractSimplicialComplex.SimplicialMap L M)
+    (f : _root_.PreAbstractSimplicialComplex.SimplicialMap K L) :
+    barycentricSubdivisionMap (g.comp f) =
+      (barycentricSubdivisionMap g).comp (barycentricSubdivisionMap f) := by
+  rw [barycentricSubdivisionMap_eq_orderComplexMap, faceOrderHom_comp,
+    AbstractSimplicialComplex.orderComplexMap_comp,
+    barycentricSubdivisionMap_eq_orderComplexMap, barycentricSubdivisionMap_eq_orderComplexMap]
+  rfl
+
+end SimplicialMap
+
+end PreAbstractSimplicialComplex
+
+end TauCeti
+
+namespace AbstractSimplicialComplex
+
+variable {ι : Type*} (K : AbstractSimplicialComplex ι) (P : PreAbstractSimplicialComplex ι)
+
+/-- The barycentric subdivision of `P`, as a subcomplex of the barycentric subdivision of `K`:
+the chains of faces of `K` all of whose members are faces of `P`. -/
+def subdivisionSubcomplex : PreAbstractSimplicialComplex (TauCeti.SetLike.Face K) where
+  faces := {ρ | ρ ∈ TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
+    K.toPreAbstractSimplicialComplex ∧ ∀ σ ∈ ρ, σ.1 ∈ P}
+  isRelLowerSet_faces := by
+    rintro ρ ⟨hρK, hρP⟩
+    have h := (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
+      K.toPreAbstractSimplicialComplex).isRelLowerSet_faces
+    exact ⟨h.prop_of_mem hρK, fun τ hτρ hτ => ⟨h.mem_of_le hρK hτρ hτ, fun σ hσ => hρP σ (hτρ hσ)⟩⟩
+
+@[simp]
+theorem mem_subdivisionSubcomplex_iff {ρ : Finset (TauCeti.SetLike.Face K)} :
+    ρ ∈ K.subdivisionSubcomplex P ↔
+      ρ ∈ TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
+        K.toPreAbstractSimplicialComplex ∧ ∀ σ ∈ ρ, σ.1 ∈ P :=
+  Iff.rfl
+
+end AbstractSimplicialComplex
